@@ -1,0 +1,177 @@
+.cursorBlock {
+  --mx: 0;
+  --my: 0;
+  --px: 50%;
+  --py: 50%;
+  position: relative;
+  isolation: isolate;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.015)
+    );
+  transform: perspective(1100px) rotateX(calc(var(--my) * -5deg))
+    rotateY(calc(var(--mx) * 7deg))
+    translate3d(calc(var(--mx) * 10px), calc(var(--my) * 8px), 0);
+  transition:
+    transform 0.18s ease-out,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.cursorBlock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    480px circle at var(--px) var(--py),
+    rgba(255, 255, 255, 0.14),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cursorBlock:hover,
+.cursorBlock:focus-within {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+}
+
+.cursorBlock:hover::before,
+.cursorBlock:focus-within::before {
+  opacity: 1;
+}
+
+.cursorInner {
+  position: relative;
+  z-index: 2;
+}
+
+.cursorCompact {
+  padding: 0;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.cursorPadded {
+  padding: clamp(1.1rem, 2.4vw, 1.65rem);
+}
+
+.cursorCta {
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.revealFrame {
+  position: relative;
+  width: 100%;
+  margin: 1rem 0 0.35rem;
+  overflow: hidden;
+  border-radius: clamp(18px, 3vw, 28px);
+  aspect-ratio: 16 / 9;
+  max-height: min(58vh, 28rem);
+  background: #111;
+  will-change: clip-path;
+}
+
+.revealFrame img,
+.revealFrame :global(img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.04);
+  transition: transform 0.55s ease;
+}
+
+.revealFrame[data-open="true"] img,
+.revealFrame[data-open="true"] :global(img) {
+  transform: scale(1);
+}
+
+.revealInline {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 16 / 10;
+  background: #111;
+  will-change: clip-path;
+}
+
+.revealInline img,
+.revealInline :global(img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Firmus-style photo-pop entrance (servicios cards) */
+.photoPop {
+  opacity: 0;
+  transform-origin: center bottom;
+  will-change: opacity, transform;
+  transform: translateY(14%) scale(0.9);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  height: 100%;
+}
+
+.photoPopIn {
+  opacity: 1;
+  transform: translate(0) scale(1);
+  box-shadow:
+    0 32px 72px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.photoPopOut {
+  opacity: 0;
+  transform: translateY(10%) scale(0.92);
+}
+
+@media (max-width: 860px) {
+  .revealFrame {
+    max-height: min(48vh, 22rem);
+  }
+
+  .cursorBlock {
+    transform: none;
+  }
+
+  .cursorBlock::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursorBlock,
+  .revealFrame,
+  .revealInline,
+  .revealFrame img,
+  .revealFrame :global(img),
+  .photoPop,
+  .photoPopIn,
+  .photoPopOut {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .revealFrame,
+  .revealInline {
+    clip-path: none !important;
+  }
+}
